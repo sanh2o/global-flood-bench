@@ -1,0 +1,4 @@
+-r requirements.txt
+lightgbm==4.7.0
+river==0.27.0
+torch==2.8.0

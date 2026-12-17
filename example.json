@@ -1,0 +1,19 @@
+{
+  "name": "Brays Bayou demonstration",
+  "source": "Hourly AORC, USGS 08075000, ensemble DL1 example, Harvey development case",
+  "area_km2": 245.789871639,
+  "hourly": "docs/data/example.csv",
+  "spinup": 720,
+  "exclude": "houston",
+  "profile": {
+    "coastal": true,
+    "precipitation": "available_coarse",
+    "streamflow": "available_high_res",
+    "topography": "available_high_res",
+    "drainage": "proxy_only",
+    "operations": "missing",
+    "coastal_boundary": "proxy_only",
+    "land_use": "proxy_only",
+    "inundation": "proxy_only"
+  }
+}

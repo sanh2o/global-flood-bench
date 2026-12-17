@@ -1,0 +1,17 @@
+# Research and methodological benchmarking tool only. Not an operational flood-warning or engineering-design system. Always follow official emergency-management and hydrological agencies.
+# All paths relative to repository root. Replace placeholders.
+id: mybasin
+boundary: inputs/basin.geojson
+source: replace with delineation source and date
+# outlet: [longitude, latitude]
+# area_km2: remove this line to use computed polygon area
+hourly: inputs/weather.csv
+series_source: replace with weather sources, dates, measured or derived and licence
+osm_cache: inputs/osm
+osm_vintage: current
+assumptions:
+  street_width_m: [4, 7, 10]
+  unmapped_hard_fraction: [0.05, 0.18, 0.35]
+  effective_connected: [0.45, 0.7, 0.95]
+  temperature_if_missing_c: 18
+  pet_if_missing_mm_h: 0.1

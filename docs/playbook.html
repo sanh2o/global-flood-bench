@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>GlobalFloodBench · Where flood estimates fail with sparse data</title>
+<meta name="description" content="Compare flood replays from five watersheds, inspect negative results and test your own catchment locally.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head>
+<body><header><div class="wrap"><div class="mast"><a href="#events" class="brand"><svg viewBox="0 0 50 40" width="44" aria-hidden="true"><path d="M1 16L14 4L23 11L30 5L48 16M1 23Q9 16 21 23T48 23M1 32Q9 25 21 32T48 32" stroke="#94d4ca" stroke-width="3" fill="none"/></svg>GlobalFloodBench</a><a href="https://github.com/sanh2o/global-flood-bench">Code &amp; methods ↗</a></div><p>Research and methodological benchmarking tool only. Not an operational flood-warning or engineering-design system. Always follow official emergency-management and hydrological agencies.</p></div></header>
+<main class="wrap"><p><a href="./">← Dashboard</a> · <a href="./#audit">All results</a></p><section class="report"><h1>Where flood estimates fail with sparse data</h1>
+<p><strong>G4 recovery playbook · 17 December 2026</strong></p>
+<p><a href="./#scarcity">Open the scarcity lab</a> · <a href="data/trials.csv">Trial data</a> · <a href="data/comparisons.csv">Full contrasts</a></p>
+<h2>Decisions for a new Indian catchment</h2>
+<p>Begin with a documented outlet, a drainage polygon, an event clock and a simple uncorrected baseline. <strong>Spend the first field visit on getting independent water levels, flow measurements and surveyed flood limits with times and datums.</strong> In the Mithi example, ten rainfall treatments produced peaks between <strong>149 and 278 m³/s</strong> and every treatment had zero overlap with the early radar proxy. No verified discharge series could distinguish them. Even apparently useful rainfall corrections and higher-resolution terrain sometimes made scores worse in the four comparisons.</p>
+<ol>
+<li><strong>Define the site.</strong> Use <a href="method.html">the watershed guide</a> and basin.yaml. Check the outlet against the polygon and record its source, area, CRS, time zone, upstream reservoirs, flow diversions and tidal limit. Confirm that a gauge drains that polygon. The five benchmark sites use fixed study areas and 2.1 km urban windows. A window, map of streets or municipal boundary cannot establish a catchment. New sites need their own source adapters, rating checks and tests. Never silently substitute a downstream station.</li>
+<li><strong>Make an evidence ledger.</strong> Copy the eight dimensions in the example profile. Record product, location, units, time support, quality flags, rights, URL, acquisition date, version, hash, uncertainty and exclusions. Distinguish agency observations, satellite proxies, reanalyses, mapped features and assumed parameters. Mark any absence as a gap in the audit. Keep a separate status for restricted sources. The dashboard uses g4_status and g4_used alongside the original audit.</li>
+<li><strong>Build the open baseline.</strong> Use basin-weighted rain where possible. Check whether station stamps begin or end the interval, convert local civil time including the Indian half-hour offset and preserve day totals. Pair the same accumulation windows. With only daily totals, include a uniform case. With only coarse surfaces, start with the unmodified DSM and mark uncertain bridges, river isolation and vertical offsets. Compare at fixed support.</li>
+<li><strong>Audit OpenStreetMap in the field.</strong> Retain source IDs, snapshot dates, waterways, drains, culverts, bridges, roads, buildings, barriers and storage features where present. Trace connectivity, directions and outlets against terrain. Missing tags are unknown. Measure a few pipe inverts, widths, pump schedules and blocked crossings before setting capacities. Retain several plausible effective impervious fractions. Modern map coverage cannot reconstruct flood-year development.</li>
+<li><strong>Keep candidate repairs separate.</strong> Try physically similar donor parameters without the target hydrograph. Fit a station adjustment only with earlier overlaps. Tune drainage only with earlier mild rain. Compare unmodified, lowered-channel and barrier surfaces. Obtain any release log and matched tide record before interpreting residual peaks. Do not add up gains from separate runs.</li>
+<li><strong>Reserve independent evidence.</strong> Freeze choices before the next event. Seek a time-stamped wet and dry perimeter with permanent water excluded, high-water marks tied to a datum and a rated section with extrapolation uncertainty. Keep a later event completely untouched. A spatial holdout within one event cannot validate future events. With no target, report scenario range, omitted processes and what would distinguish them.</li>
+<li><strong>Stop when evidence runs out.</strong> If conditioning harms spatial overlap or the correction is unstable, keep the simpler comparator. If interval coverage fails, retain misses, expand the calibration archive and retest by regime. With a missing release record, present alternatives and retain the unobserved human-control flag. Do not infer a release from residuals.</li>
+</ol>
+<h2>What was compared</h2>
+<p>Each site contributes one historical flood. G3 weather, warm-up, observations, exclusions and event windows are retained. HBV and SCS are the controlled rainfall and gauge experiments. The G3 results remain the reference for other model families and the independent hydraulic solver. G4 terrain tests use a fast static HAND stage screen. None of these are real-time forecasts. Houston is a development case. Modern maps, later reanalyses and retrospectively visible rainfall totals were available. The between-city contrasts are descriptive.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Site and start</th>
+<th>Flow evidence</th>
+<th>Spatial evidence and principal risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Houston · 25 Aug 2017</td>
+<td>USGS 08075000, 192 hourly bins</td>
+<td>Late radar change proxy, 30 Aug 12 UTC. Unknown controls and urban radar shadow.</td>
+</tr>
+<tr>
+<td>Carlisle · 5 Dec 2015</td>
+<td>EA Great Corby, 70 of 72 hours</td>
+<td>EA maximum outline. Missing flow bins preclude whole-event peak and volume scores.</td>
+</tr>
+<tr>
+<td>Calgary · 18 Jun 2013</td>
+<td>ECCC 05BH004, eight agency days</td>
+<td>Post-peak aerial outline at assumed noon MDT. Unknown reservoir operations.</td>
+</tr>
+<tr>
+<td>Boulder · 11 Sep 2013</td>
+<td>USGS 06730200, 120 hours</td>
+<td>Downstream gauge and no matched flood mask. Report area only.</td>
+</tr>
+<tr>
+<td>Mumbai · 28 Aug 2017</td>
+<td>Mithi, no verified discharge</td>
+<td>Early Sentinel-1 change proxy on 29 Aug around 01 UTC. No local flow skill or measured tide.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Times are UTC except the fixed Calgary agency clock (UTC−7). Calgary model output is aggregated to daily means for flow scoring. A peak on a daily series is the largest daily mean. Extreme rating-curve errors remain unquantified. GloFAS daily hindcasts with uncertain reach correspondence cannot replace gauge truth.</p>
+<p>Nash–Sutcliffe efficiency (NSE) compares squared errors with a constant observed mean. Negative values score worse than that mean. Flow CSI uses the same G3 short-record two-year proxy threshold in each pair. Spatial CSI and intersection over union (IoU) are identical under a common valid mask. Both divide hits by hits plus misses plus false alarms. Missing scores are left blank. In comparisons.csv, delta is after minus before. Absolute peak error reduction is |bias before| − |bias after| in percentage points. Positive reduction is favourable. The lab reverses absolute error and Winkler changes so favourable changes point upward. Other changes keep their physical direction. See the full precision CSV before interpreting small differences.</p>
+<h2>Rainfall, timing and sparse correction</h2>
+<p>Only Carlisle supplied a complete qualified 15-minute point rain record in this test. Hourly aggregation of those EA values gave HBV NSE <strong>0.034</strong>, uniform daily redistribution <strong>−0.040</strong>, and distribution with satellite timing <strong>0.037</strong>. This is one station. Elsewhere the reference is hourly AORC for Houston and ERA5 for the other sites. Those runs test temporal aggregation of an existing product. They cannot quantify the full cost of losing a basin-wide radar network.</p>
+<p><a href="https://gpm.nasa.gov/data/imerg">Direct IMERG</a> retrieval through <a href="https://erddap.aoml.noaa.gov/hdb/erddap/griddap/precipitation_2017.html">NOAA</a> timed out at all five sites. A separate GES DISC probe did not yield a usable file. We sampled the centre of small <a href="https://gibs.earthdata.nasa.gov/colormaps/v1.3/GPM_Precipitation_Rate.xml">NASA GIBS</a> images, decoded class midpoints and averaged consecutive half-hour rates. These are classified point estimates. All 1,344 event timestamps returned images. Transparent pixels can mean dry, trace or missing, so every site fails strict completeness. The dry sensitivity assigns zero to transparency. Additional 0.1 and 1 mm/h cases preserve that uncertainty in the lab. Calgary’s peak moved from 425 to 433 to 878 m³/s. There is no measured upper bound. No top-coded event samples were encountered.</p>
+<p>The <a href="https://data.earth.jaxa.jp/en/">JAXA catalogue</a> and <a href="https://earth.jaxa.jp/en/data/policy/">use terms</a> did not establish a qualifying open historical hourly GSMaP product for this run. The requested GSMaP blend is listed as skipped. The tested equal mean uses the IMERG classes, ERA5 and NASA POWER PRECTOTCORR (MERRA-2 based). These products have different footprints and can share information. Their spread is not a probability distribution.</p>
+<p>For each site the prior-year 42-day window supplies daily IMERG classes and hourly reanalysis. The procedure spreads daily rates uniformly to match accepted nonconflicting NOAA ISD AA1 accumulations, rounds station end stamps to hours and divides paired station total by paired product total. Multiply the event rates by that factor. The ratio can amplify station sampling bias, particularly for subdaily station matches to a daily satellite product. Uniform-day, training-period wet-day shape and satellite-weighted disaggregations preserve each reference daily total. Use uniform weights on days without a detected satellite signal.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>HBV site</th>
+<th style="text-align:right">Paired intervals</th>
+<th style="text-align:right">Factor</th>
+<th style="text-align:right">Peak bias before → after (%)</th>
+<th style="text-align:right">CSI before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Houston</td>
+<td style="text-align:right">956 × 1 h</td>
+<td style="text-align:right">0.179</td>
+<td style="text-align:right">−1.98 → −89.30</td>
+<td style="text-align:right">0.475 → 0.000</td>
+</tr>
+<tr>
+<td>Carlisle</td>
+<td style="text-align:right">84 × 6 h</td>
+<td style="text-align:right">1.257</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.784 → 0.775</td>
+</tr>
+<tr>
+<td>Calgary</td>
+<td style="text-align:right">164 × 6 h</td>
+<td style="text-align:right">1.082</td>
+<td style="text-align:right">−75.74 → −69.78</td>
+<td style="text-align:right">0.750 → 0.750</td>
+</tr>
+<tr>
+<td>Boulder</td>
+<td style="text-align:right">1,000 × 1 h</td>
+<td style="text-align:right">1.797</td>
+<td style="text-align:right">−71.08 → +56.62</td>
+<td style="text-align:right">0.075 → 0.097</td>
+</tr>
+<tr>
+<td>Mumbai</td>
+<td style="text-align:right">37 × 24 h</td>
+<td style="text-align:right">0.859</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Houston is the clearest warning. The station adjustment reduced 661 mm to 118 mm, erasing most of the simulated peak. Boulder’s absolute peak error shrank but changed sign and its NSE worsened. Calgary’s satellite timing recovered the peak bias from −46.53% under uniform daily distribution to −0.31% while NSE fell from −0.18 to −0.99. A peak alone can hide a poor hydrograph.</p>
+<p>Across four cities and eight frozen deep, hybrid and reinforcement-learning architectures, the station adjustment improved NSE in <strong>15 of 32</strong> paired means. Satellite timing improved NSE over uniform redistribution in <strong>9 of 32</strong>. Each architecture has three seeds. Checkpoints and G3 replays were verified with flow inputs masked. Outcomes on the same flood are dependent. The numerical record contains all 720 seed cases, including poor fits.</p>
+<p>Adaptive random forests and fixed LightGBM models each ran alone and as HBV residual hybrids. The forests learned chronologically from eligible labels and then froze. All four reproduced the G3 predictions before perturbation. Across two variants and four gauged sites, only <strong>one of eight</strong> improved after station adjustment in each family. In the adaptive family one tied. The three-source blend improved four of eight in each family. Several tied predictions can arise when rainfall rearrangement leaves daily predictors unchanged. There were no new flow labels at the Mumbai target.</p>
+<h2>What survived loss of a gauge</h2>
+<p>The two dry years are selected by precipitation within the first five training years. Generic parameters use no target discharge. Predictions in ungauged basins (PUB) use the nearest eligible donor with at least three earlier years, training truncated at the recipient calibration boundary. Similarity uses the root mean square of scaled differences in log area, median urban-tile slope, OSM-based impervious fraction, PET/rain and shallow clay where complete across candidates. The first four scales are 2, 0.10, 0.20 and 1. Clay has scale 20 percentage points. Soil was excluded for all five rankings because Houston and Mumbai lookups remained unavailable. Slope and modern map coverage are proxies for basin attributes. Rescale the additive flow term by the area ratio.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Donor</th>
+<th style="text-align:right">HBV local</th>
+<th style="text-align:right">Two dry years</th>
+<th style="text-align:right">Generic</th>
+<th style="text-align:right">PUB</th>
+<th style="text-align:right">SCS generic → PUB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Houston</td>
+<td>Boulder</td>
+<td style="text-align:right">0.469</td>
+<td style="text-align:right">0.401</td>
+<td style="text-align:right">0.511</td>
+<td style="text-align:right">0.874</td>
+<td style="text-align:right">0.580 → 0.842</td>
+</tr>
+<tr>
+<td>Carlisle</td>
+<td>Houston</td>
+<td style="text-align:right">−0.308</td>
+<td style="text-align:right">−0.261</td>
+<td style="text-align:right">−0.645</td>
+<td style="text-align:right">−0.514</td>
+<td style="text-align:right">−0.871 → −0.706</td>
+</tr>
+<tr>
+<td>Calgary</td>
+<td>Carlisle</td>
+<td style="text-align:right">−0.494</td>
+<td style="text-align:right">−1.373</td>
+<td style="text-align:right">−1.384</td>
+<td style="text-align:right">0.349</td>
+<td style="text-align:right">−2.974 → −3.378</td>
+</tr>
+<tr>
+<td>Boulder</td>
+<td>Calgary</td>
+<td style="text-align:right">−1.267</td>
+<td style="text-align:right">−1.153</td>
+<td style="text-align:right">−0.285</td>
+<td style="text-align:right">−0.936</td>
+<td style="text-align:right">0.031 → −0.137</td>
+</tr>
+<tr>
+<td>Mumbai</td>
+<td>Houston</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>HBV transfer improved NSE over generic in three cities and SCS in two. Boulder’s transferred HBV still underestimated the peak by 93%. Calgary’s contrasting HBV and SCS results make the choice of model consequential. <strong>All 24 new optimization starts reached the iteration limit</strong>. The best finite candidates are retained, with both starts per fit in data/optimization.csv. Dry versus full fits also change optimization effort and selected weather regimes. These estimates do not isolate record length alone.</p>
+<h2>Surface resolution and flood extent</h2>
+<p>Each map is sampled on the same 210 × 210 grid at 10 m centres, with depth above 0.10 m considered wet. DTM10 and DTM30 are means of local terrain. GLO-30 and GLO-90 are separate Copernicus surface models, with different acquisition and treatment of buildings and trees. GLO-90 is resampled to 24 cells across 2.1 km (87.5 m). Separate source effects from the pure DTM aggregation. Urban tile width, bed, slope, resistance and no-surge assumptions restrict interpretation.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th style="text-align:right">DTM1 IoU</th>
+<th style="text-align:right">DTM10</th>
+<th style="text-align:right">DTM30</th>
+<th style="text-align:right">GLO-30</th>
+<th style="text-align:right">GLO-90</th>
+<th style="text-align:right">Burn</th>
+<th style="text-align:right">Subgrid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Houston · late</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Carlisle · maximum</td>
+<td style="text-align:right">0.412</td>
+<td style="text-align:right">0.419</td>
+<td style="text-align:right">0.552</td>
+<td style="text-align:right">0.178</td>
+<td style="text-align:right">0.691</td>
+<td style="text-align:right">0.093</td>
+<td style="text-align:right">0.098</td>
+</tr>
+<tr>
+<td>Calgary · late</td>
+<td style="text-align:right">0.311</td>
+<td style="text-align:right">0.327</td>
+<td style="text-align:right">0.324</td>
+<td style="text-align:right">0.238</td>
+<td style="text-align:right">0.302</td>
+<td style="text-align:right">0.199</td>
+<td style="text-align:right">0.209</td>
+</tr>
+<tr>
+<td>Boulder</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Mumbai · early</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.003</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.002</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 1 m channel lowering includes mapped culverts. The building case adds 3 m weighted by mapped footprint cover. The canopy offset removes 2 m on tagged woodland. The subgrid case regrids the DSM to 10 m and lowers a narrow band around the mapped channel by 0.75 m. The combined case includes burn, building and canopy. All offsets are assumptions. Forest and building cases tied the unmodified reference on mean IoU across the three reference sites. Lowering the channel reduced mean IoU by 0.041. Carlisle’s coarse surface happened to match more surveyed wet cells. A single match does not establish terrain accuracy.</p>
+<p><strong>Can a map constrain parameters?</strong> Search 36 curve number and Manning resistance pairs on the western 950 m, exclude 200 m, and evaluate the eastern 950 m with no gauge fit. Carlisle IoU improved from <strong>0.161 to 0.730</strong> against its surveyed outline. This is spatial reuse of the same event. The Houston and Mumbai radar comparisons remained at zero and cannot identify the parameters. Calgary lacked reliable acquisition time and Boulder lacked a matching mask. Spatially adjacent pixels share information. Do not count pixels as independent floods.</p>
+<p>The Mumbai radar comparison uses Sentinel-1 RTC VV before and during the event. Exclude the immediate river corridor, require pre-event backscatter above −16 dB, event backscatter below −16 dB and a drop of at least 3 dB, then retain clusters of at least three cells. There were 126 flagged cells in 39,080 eligible cells. Layover, permanent water, wet surfaces and the early overpass can all distort this comparison. A zero IoU shows disagreement with a proxy and cannot establish a dry city.</p>
+<h2>Uncertainty, drainage and controls</h2>
+<p>Use non-overlapping blocks of the target duration in the first two years following the applicable training cutoff, before the target test year. Require complete observations and at least 25 mm per eight days prorated to block length. Align donor and target to the coarser reporting interval. Scale peak and volume errors by relative area. For each nominal level p, take sorted absolute error number ceil((n + 1)p), starting at one. Suppress unavailable ranks. Widen by the square root of event rain divided by the calibration 90th percentile, clipped to [1, 4], then multiply by 1 + 0.25 × donor distance for transfer. Truncate negative limits and restrict peak time to the event. These stress intervals use full event rainfall. Exchangeability across climates and extreme events is unsupported.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Native or paired step</th>
+<th style="text-align:right">PUB 90% peak width, fixed → widened (m³/s)</th>
+<th>Observed event peak inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Houston</td>
+<td>hourly</td>
+<td style="text-align:right">17 → 69</td>
+<td>missed both</td>
+</tr>
+<tr>
+<td>Carlisle</td>
+<td>hourly</td>
+<td style="text-align:right">1,434 → 1,547</td>
+<td>incomplete</td>
+</tr>
+<tr>
+<td>Calgary</td>
+<td>daily</td>
+<td style="text-align:right">1,025 → 1,502</td>
+<td>inside both</td>
+</tr>
+<tr>
+<td>Boulder</td>
+<td>daily with Calgary donor</td>
+<td style="text-align:right">49 → 69</td>
+<td>missed both</td>
+</tr>
+<tr>
+<td>Mumbai</td>
+<td>hourly</td>
+<td style="text-align:right">144 → 283</td>
+<td>unscored</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only one of three eligible peaks was inside either band. Widening added no hits. A single-event hit is a binary diagnostic, never a coverage guarantee. Check width alongside the Winkler score (width plus a penalty for misses). Time and volume bounds are in trials.csv in hours from the first bin and million m³.</p>
+<p>The synthetic capacity experiment routes HBV flow above 0, 0.05, 0.2, 0.5, 1 or 2 mm/h through a six-hour linear store. Volume is conserved including water still in storage. Select the smallest mean absolute error across complete three-day training windows receiving 5–25 mm. A zero cap delays all flow, while bypass leaves it unchanged. This is an effective delay hypothesis, with no measured pipe sizes. Selected capacities were 2 in Houston (130 windows), 0 in Carlisle (287), 0.05 in Calgary (136) and 0.2 in Boulder (177). Houston NSE rose from 0.469 to 0.790. Carlisle worsened from −0.308 to −0.358. Calgary improved from −0.494 to −0.180 even as its peak moved farther from the observation. Boulder barely changed. Houston’s transferred setting lowered the Mumbai peak from 278 to 215 m³/s.</p>
+<p><strong>Unobserved human-control flag on at all five sites.</strong> No release time series was available to apportion error. Houston’s centred NOAA Manchester 8770777 harmonic prediction, linearly attenuated across the screen, shifted wet area at the overpass from 0.100 to 0.101 km². It excludes surge. Four hypothetical Mumbai semidiurnal phases with 1 m amplitude gave 0.230–0.261 km² compared with 0.244 km² without tide. These are static sensitivities. A coupled hydraulic boundary needs a verified time series, datum and channel geometry.</p>
+<h2>Mithi River worked example</h2>
+<p>The area assumption is 72.95 km². The terrain clip uses the Copernicus surfaces. The modern OSM window contains 735 mapped building geometries, two named river segments, one tagged culvert segment and no tagged woodland in the selected classes. A single segment is not a drainage inventory. Current urban form, roof offset, connectivity, tidal phase, infiltration, capacity and parameter transfer must remain separate from observed inputs.</p>
+<p>The exploratory choice among alternatives gives each eligible reference city one vote through its paired score change. It includes the unchanged option. No Mumbai outcome enters that choice. Ranked on four-site mean HBV NSE relative to unadjusted IMERG classes, the equal blend lost 0.029, ERA5 lost 0.085, MERRA-2 lost 0.229, adjusted ERA5 lost 0.337 and adjusted IMERG lost 0.353. With known daily totals, the historical storm shape and satellite timing lost 0.041 and 0.318 on average relative to uniform redistribution. Mean IoU across three sites favoured keeping GLO-30, tied with building and canopy cases. The three outlines differ in quality and overpass time. This is an exploratory ranking within the tested choices, without independent selection validation.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Houston HBV transfer to Mumbai</th>
+<th style="text-align:right">Rain mm</th>
+<th style="text-align:right">Peak m³/s</th>
+<th style="text-align:right">Widened donor interval m³/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERA5</td>
+<td style="text-align:right">304</td>
+<td style="text-align:right">278</td>
+<td style="text-align:right">136–419</td>
+</tr>
+<tr>
+<td>Same daily totals spread uniformly</td>
+<td style="text-align:right">304</td>
+<td style="text-align:right">173</td>
+<td style="text-align:right">31–314</td>
+</tr>
+<tr>
+<td>Same totals with satellite timing</td>
+<td style="text-align:right">304</td>
+<td style="text-align:right">262</td>
+<td style="text-align:right">121–403</td>
+</tr>
+<tr>
+<td>IMERG classes, dry assumption</td>
+<td style="text-align:right">244</td>
+<td style="text-align:right">198</td>
+<td style="text-align:right">71–325</td>
+</tr>
+<tr>
+<td>Airport-adjusted classes</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">170</td>
+<td style="text-align:right">52–287</td>
+</tr>
+<tr>
+<td>Three-source mean</td>
+<td style="text-align:right">270</td>
+<td style="text-align:right">204</td>
+<td style="text-align:right">70–337</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table reports alternative inputs to one transferred model. Its spread excludes other model structures. The chosen source under this ranking was the unadjusted classified product. The separate map-only search tied all 36 candidates at zero fit in Mumbai and Houston. It retained the default CN 75 and n 0.04. Carlisle’s best fit reached the search boundary at CN 95 and n 0.08. None of these findings establishes a local Indian recovery percentage.</p>
+</section></main></body></html>
