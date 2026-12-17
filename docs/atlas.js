@@ -75,7 +75,7 @@ function events(){
  const m=Object.fromEntries(Object.entries(b.metrics).map(([k,v])=>[k,step==='24'?v.daily:v.native]).filter(([k,v])=>v&&(step==='24'||v.step_h===1)))
  const v=m[model]||{},flow=s.Observed?.some(finite),peak=d3.max(s[model])
  const inputs=names.map(k=>[k,modelName(k)])
- $('page').innerHTML=heading('01 · Five catchments','How well did the models replay the flood?','Compare a measured hydrograph with two model runs. Each small chart shows the local record on its own scale. Mumbai shows a simulated trace in rust.')+
+ $('page').innerHTML=heading('04 · Five catchments','How well did the models replay the flood?','Compare a measured hydrograph with two model runs. Each small chart shows the local record on its own scale. Mumbai shows a simulated trace in rust.')+
  `<div class="sites">${order.map((k,i)=>`<button data-site="${k}" aria-pressed="${city===k}"><strong>${cap(k)}</strong><small>${basins[i]}</small>${spark(k)}<small>${k==='mumbai'?'Ungauged · HBV':k==='calgary'?'Daily means':k==='carlisle'?'70 / 72 hours':'Hourly flow'} · ${ix.cities[k].start.slice(0,4)}</small></button>`).join('')}</div>
  <div class="grid major"><div class="box"><div class="sub">${c.event} · ${city==='calgary'?'UTC−7':'UTC'}</div><h2>${cname(city)}</h2>
  <div class="actions">${select('step','Resolution',[['1','Hourly'],['24','Daily']],step)}${select('model','Primary model',inputs,model)}${select('other','Compare with',inputs.filter(x=>x[0]!==model),other)}</div>
@@ -117,7 +117,7 @@ function scarcity(){
  const possible=keys.filter(k=>pairs(k).length)
  if(!possible.includes(metric))metric=possible[0]
  const comp=pairs(metric)
- $('page').innerHTML=heading('02 · Controlled changes','What did scarce data cost?','Follow the same event through a reference, a limited-data case and a proposed repair. A repeated reference isolates a single intervention.')+
+ $('page').innerHTML=heading('05 · Controlled changes','What did scarce data cost?','Follow the same event through a reference, a limited-data case and a proposed repair. A repeated reference isolates a single intervention.')+
  `<section><div class="actions">${pickCity()}${select('experiment','Experiment',Object.keys(titles).filter(k=>panels[k]).map(k=>[k,titles[k]]),experiment)}${select('metric','Measure',possible.map(k=>[k,cols[k]]),metric)}</div>
  <div class="warn">${warnings[city]}</div><p>${esc(a.note)}</p><p class="small">Changes are signed, including peak bias. Teal indicates an increase, rust a decrease. Smaller absolute errors and lower Winkler scores are better. Each chart has its own scale. Map CSI equals IoU. A flow peak without a reference measures magnitude only.</p>
  <div class="change">${comp.map(waterfall).join('')}</div>
@@ -153,7 +153,7 @@ function confidence(a){
 function watershed(base){
  let selected=base||'custom',result=null,audit=null
  const site=ix.cities[selected],profile=site?{...site.g4_status,coastal:site.coastal}:{...Object.fromEntries(fields.map(f=>[f,'missing'])),coastal:false}
- $('page').innerHTML=heading('03 · Local assessment','What would improve your watershed study?','Start with an evidence inventory. For a flow comparison, add an hourly CSV and an area or polygon audit. Files stay in this browser tab. Nothing you enter is uploaded.')+
+ $('page').innerHTML=heading('06 · Local assessment','What would improve your watershed study?','Start with an evidence inventory. For a flow comparison, add an hourly CSV and an area or polygon audit. Files stay in this browser tab. Nothing you enter is uploaded.')+
  `<div class="grid major"><div class="box"><h2>Evidence inventory</h2><div class="actions">${select('preset','Starting profile',[['custom','New catchment'],...order.map(k=>[k,cname(k)])],selected)}
  ${select('coastal','Boundary',[['no','Inland'],['yes','Tidal or uncertain']],profile.coastal?'yes':'no')}</div>
  <div class="fields">${fields.map((f,i)=>select(f,dimensions[i],Object.entries(labels),profile[f])).join('')}</div>
@@ -183,7 +183,7 @@ function watershed(base){
    if(selected==='boulder')limitations.push('Downstream gauge mismatch')
    assessment=assess(data,effective,selected,limitations)
    $('confidence').innerHTML=confidence(assessment)
-   $('advice').innerHTML='<div class="grid">'+['flow','extent'].map(task=>'<div><h3>'+cap(task)+'</h3>'+ (assessment.suggestions.filter(p=>p.task===task).map((p,i)=>{
+   $('advice').innerHTML=lesson6()+'<div class="grid">'+['flow','extent'].map(task=>'<div><h3>'+cap(task)+'</h3>'+ (assessment.suggestions.filter(p=>p.task===task).slice(0,4).map((p,i)=>{
      const e=p.evidence
      return `<div class="proposal"><b>${i+1} · ${p.name}</b> <span class="tier">+${fmt(p.gap,1)} evidence points if detailed</span><p>${p.action}</p>${e?`<details><summary>${e.wins} improved · ${e.losses} worse · ${e.n-e.wins-e.losses} tied</summary><p>${e.label} · mean Δ${e.metric} ${fmt(e.mean,3)}</p>${table(['Site','Δ'+e.metric],e.sample.map(x=>[cap(x.name),fmt(x.change,3)]))}<small>A paired sensitivity test. The exact effect of buying new data is unknown.</small></details>`:'<small>No paired comparison available.</small>'}</div>`
    }).join('')||'No remaining availability gaps. Validate on another event.')+'</div>').join('')+'</div>'
@@ -224,7 +224,7 @@ async function pilot(rev){
  let sc='native',seed='mean',event='2017-08-25',k='DL1'
  function show(){
   const scores=a.scores[sc][seed]
-  $('page').innerHTML=heading('04 · Brays Bayou','Can the models handle another storm?','The Houston pilot holds Harvey apart from the later event series. Inspect each seed and input scenario, including the cases where a hybrid lost to fixed HBV.')+
+  $('page').innerHTML=heading('07 · Brays Bayou','Can the models handle another storm?','The Houston pilot holds Harvey apart from the later event series. Inspect each seed and input scenario, including the cases where a hybrid lost to fixed HBV.')+
   `<section><h2>Event comparison</h2><div class="actions">${select('scenario','Scenario',Object.keys(a.scores),sc)+select('seed','Seed',Object.keys(a.scores[sc]),seed)}</div>
   ${table(['Model','NSE','KGE','CSI','Coverage','Harvey bias %'],Object.entries(scores).map(([m,v])=>[esc(modelName(m)),...['nse','kge','csi','coverage','harvey'].map(j=>fmt(v[j],3))]))}
   <p class="small">The mean uses the ensemble series. See the <a href="pilot.html">pilot study</a> for the event split and coverage definition. All individual seed scores are available below.</p></section>
@@ -242,8 +242,9 @@ async function audit(rev){
  if(rev!==seq)return
  const issues=jobs.filter(j=>j.status!=='done')
  const errors=sources.filter(s=>s.error||s.http>=400)
- $('page').innerHTML=heading('05 · Audit trail','What could not be established?','The queue includes every completed, skipped and failed attempt. Source errors, training retries and trial exclusions overlap. Do not add their counts.')+
- `<section><div class="row"><h2>Execution ledger</h2>${link('jobs.json','436 attempts')}</div>
+ $('page').innerHTML=heading('08 · Audit trail','What could not be established?','The event ledger includes completed, skipped and failed attempts. Source errors, training retries and trial exclusions overlap. Do not add their counts.')+
+ `<section><h2>Daily experiment · 246 station checks</h2><p>203 Indian sites scored. Three lacked training pairs, 22 lacked test pairs and 14 failed the threshold or high-day requirement. The four international checks scored separately. The first export stopped on an empty result for a skipped station. We fixed that handling, recomputed the full panel and retained the exclusions.</p><p><a href="#regions">Filter by skipped station or worsening correction</a> · ${link('regions.csv','All station results')} · <a href="experiment.md">Study notes</a></p></section>
+ <section><div class="row"><h2>Event execution ledger</h2>${link('jobs.json','436 attempts')}</div>
  <div class="warn">391 completed · 41 skipped · 4 failed and recovered. The scarcity study had 32 skipped jobs and 33 excluded trial rows. All 24 new calibration starts reached their iteration limit.</div>
  <p>Numerical IMERG retrieval failed. NASA colour classes were tested with explicit assumptions for transparent pixels. GSMaP was excluded. The alternative blend includes MERRA-2. No verified Mumbai flow, no matched Boulder outline, incomplete Carlisle flow and unobserved reservoir operations limit inference.</p>
  <div class="actions">${select('status','Attempts',[['issues','Failures and skips'],['failed','Failed'],['skipped','Skipped'],['done','Completed'],['all','All']], 'issues')}<label>Search<input type="search" id="search"></label></div><div id="ledger"></div>
@@ -266,12 +267,15 @@ async function audit(rev){
 async function route(){
  const rev=++seq
  const [tab,arg]=location.hash.slice(1).split('/')
- const next=['scarcity','watershed','audit','pilot'].includes(tab)?tab:'events'
+ const next=['events','regions','engineering','scarcity','watershed','audit','pilot'].includes(tab)?tab:'rank'
  if(next!==view)scrollTo(0,0)
  view=next
  if(order.includes(arg)){city=arg;step=city==='calgary'?'24':'1';metric=city==='mumbai'?'peak':'nse'}
  for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  try{
+  if(view==='rank'){if(order.includes(arg))picked=true;rank6()}
+  if(view==='regions')regions6()
+  if(view==='engineering')engineering6()
   if(view==='events')events()
   if(view==='scarcity')scarcity()
   if(view==='watershed')watershed(order.includes(arg)?arg:null)
@@ -280,7 +284,7 @@ async function route(){
  }catch(e){$('page').textContent='Could not display results. '+e.message;throw e}
 }
 async function start(){
- ix=await loadJSON('index')
+ ;[ix,urban,regional]=await Promise.all(['index','urban','regions'].map(loadJSON))
  await Promise.all(order.map(async k=>{data[k]=await loadJSON(k)}))
  window.addEventListener('hashchange',route)
  await route()

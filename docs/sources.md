@@ -25,3 +25,7 @@ The five city files have series keyed by 1 and 24 hours. Maps use row-major arra
 The pilot files describe the first Houston study. Extended tables separate the later Houston experiment, cases, seeds and intervals. Training histories cover 96 fitted neural runs. The 120 five-city seed outputs include reused and transferred models. The job register omits host-specific traces but keeps attempt, disposition and reason. The daily monitoring infrastructure is outside the research release. Use the full numerical downloads to inspect ties, exclusions, poor fits, matched masks and seed dependence.
 
 The MIT licence applies to original code and CC BY 4.0 to original writing and benchmark summaries. Upstream data and software retain their own terms and attribution. No raw elevation tiles, bulk satellite images, full station archives or serialized models are included.
+
+## Comparative daily study
+
+See the [CAMELS-IND release, attribution and reproduction notes](experiment.md). New local surface screens use the DEM and OpenStreetMap credits above.

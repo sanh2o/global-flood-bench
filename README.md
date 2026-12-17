@@ -4,6 +4,14 @@
 
 [Interactive dashboard](https://sanh2o.github.io/global-flood-bench/) · [Assess a watershed](https://sanh2o.github.io/global-flood-bench/#watershed) · [All failures](https://sanh2o.github.io/global-flood-bench/#audit) · [Recovery playbook](docs/playbook.md)
 
+## Where better data helped
+
+[Rank five urban cases](https://sanh2o.github.io/global-flood-bench/#rank) · [Explore 242 Indian stations](https://sanh2o.github.io/global-flood-bench/#regions) · [Engineering explainer](https://sanh2o.github.io/global-flood-bench/#engineering) · [Daily experiment and reproduction](docs/experiment.md)
+
+On 203 qualifying Indian stations, adding yesterday’s flow reduced high-day mean absolute error at 169. Adaptive residual correction worsened it at 137. All 39 excluded stations have reasons. Landscape matching failed to improve directional accuracy over the pooled comparison. Four additional historical daily checks are reported separately. These daily experiments use reconstructed rainfall and cannot establish forecast skill.
+
+The city ranking displays evidence coverage separately from observed model performance. Inspect local terrain, drainage hypotheses, mapped surface and material gaps, a monitoring checklist and up to four suggested data additions per target. All previous failures remain available. Use tools.local_daily on local daily data or the browser worksheet for a new catchment.
+
 Compare historical discharge and inundation estimates across five floods. Try a new basin with your own observations or predictions. Every chart runs in your browser. The tool separates measured skill, simulated magnitudes and confidence in the evidence.
 
 | Catchment | Event | Key limitation |
